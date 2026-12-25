@@ -1,7 +1,10 @@
 import Reveal from './Reveal.jsx'
+import PreviewVideo from './PreviewVideo.jsx'
 import Arrow from './Arrow.jsx'
 
 export default function Work({ t }) {
+  const previewBase = `${import.meta.env.BASE_URL}previews/`
+
   return (
     <section id="work" className="relative border-t border-line-soft/70 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-5">
@@ -64,31 +67,45 @@ export default function Work({ t }) {
             {t.work.buildsNote}
           </Reveal>
 
-          <ul className="mt-7 divide-y divide-line-soft border-y border-line-soft">
+          <div className="mt-7 grid gap-4 sm:mt-8 sm:gap-5 md:grid-cols-2">
             {t.work.builds.map((build, index) => (
-              <li key={build.name}>
-                <a
-                  href={build.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex items-center gap-4 py-4 transition-colors sm:gap-6 sm:py-5"
-                >
-                  <span className="font-mono text-[10px] text-muted-2">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-display text-[15px] tracking-[-0.01em] transition-colors group-hover:text-copper-soft sm:text-base">
-                      {build.name}
+              <Reveal
+                key={build.name}
+                delay={index * 90}
+                className="card-lift group relative overflow-hidden rounded-2xl border border-line bg-surface"
+              >
+                <a href={build.href} target="_blank" rel="noreferrer" className="flex h-full flex-col">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line-soft bg-ink">
+                    <PreviewVideo
+                      src={`${previewBase}${build.slug}.mp4`}
+                      poster={`${previewBase}${build.slug}.jpg`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <span className="pointer-events-none absolute left-3 top-3 rounded-full border border-white/10 bg-ink/70 px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] text-paper/80 backdrop-blur-sm">
+                      {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="mt-1 block truncate text-[12px] text-muted">{build.place}</span>
-                    <span className="mt-0.5 block truncate font-mono text-[10px] text-muted-2">{build.stack}</span>
-                  </span>
-                  <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-2 sm:inline">
-                    {t.work.visit}
-                  </span>
-                  <Arrow className="text-muted-2 group-hover:text-copper-soft" />
+                    <span className="pointer-events-none absolute bottom-3 right-3 hidden items-center gap-1.5 rounded-full border border-white/10 bg-ink/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-paper/85 opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100 sm:inline-flex">
+                      {t.work.visit}
+                      <Arrow />
+                    </span>
+                  </div>
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h4 className="font-display text-[17px] tracking-[-0.01em] transition-colors group-hover:text-copper-soft sm:text-lg">
+                          {build.name}
+                        </h4>
+                        <p className="mt-1 text-[12px] leading-relaxed text-muted">{build.place}</p>
+                      </div>
+                      <Arrow className="mt-1 text-muted-2 group-hover:text-copper-soft" />
+                    </div>
+                    <p className="mt-auto pt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-2">{build.stack}</p>
+                  </div>
                 </a>
-              </li>
+              </Reveal>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>
