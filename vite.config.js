@@ -5,5 +5,5 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   base: '/portfolio/',
   plugins: [react(), tailwindcss()],
-  build: { outDir: 'docs', emptyOutDir: true },
+  build: { outDir: 'docs', emptyOutDir: false },
 })
