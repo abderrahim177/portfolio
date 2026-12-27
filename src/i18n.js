@@ -27,7 +27,6 @@ export const content = {
       metaLocation: 'Azilal, Morocco',
       metaLanguages: 'French · English · Arabic · Tamazight',
       portraitAlt: 'Portrait of Abderrahim Akarchach',
-      revealHint: 'Move the cursor over the photo',
     },
     work: {
       label: '01 — Work',
@@ -180,7 +179,6 @@ export const content = {
       metaLocation: 'Azilal, Maroc',
       metaLanguages: 'Français · Anglais · Arabe · Tamazight',
       portraitAlt: 'Portrait d’Abderrahim Akarchach',
-      revealHint: 'Passez le curseur sur la photo',
     },
     work: {
       label: '01 — Projets',

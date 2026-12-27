@@ -2,19 +2,25 @@
 
 Personal portfolio for a full-stack developer (Laravel + React), bilingual English / French.
 
-- React 19 + Vite, Tailwind CSS v4, three.js for the hero (3D wireframe scene + the robot/photo ripple reveal).
+- React 19 + Vite, Tailwind CSS v4, three.js for the hero backdrop (3D wireframe scene).
 - Built into `docs/`, published with GitHub Pages from the `main` branch.
 - Live: https://abderrahim177.github.io/portfolio/
 
-## The hero photo effect
+## The hero portrait: lanyard ID badge
 
-`src/components/PhotoReveal.jsx` renders two textures in a WebGL shader: `public/robot.jpg`
-at rest, and `public/portrait.jpg` revealed through a soft, rippling mask that follows the
-pointer, then closes back to the robot when the pointer leaves. On touch devices (no hover) a
-slow diagonal band sweeps across and reveals the photo. With `prefers-reduced-motion` the real
-photo is shown directly, with no effect.
+The hero portrait hangs from the top of the page as an ID badge on a lanyard:
+dark strap with orange edge lines, metal clip and ring through a slot in the
+card, and a swinging card whose top half breaks out of the frame.
 
-To change the photo: replace `public/portrait.jpg` (4:5, portrait crop, ~900x1125) and rebuild.
+- `src/components/Badge.jsx` draws the strap, clip, ring and card. Every size
+  inside the card is in `cqw` (1% of the card width), so the whole badge scales
+  with its column and keeps the layout.
+- The swing is a damped pendulum (~1.55 s period, settles in about 4 s). Drag
+  the card with a pointer and it swings back. `prefers-reduced-motion` shows a
+  still card.
+- To change the photo: replace `public/portrait-cut.webp`, a background-removed
+  cutout of `public/portrait.jpg` (transparent PNG/WebP, ~900 px wide), and
+  rebuild.
 
 ## Concept-site previews
 

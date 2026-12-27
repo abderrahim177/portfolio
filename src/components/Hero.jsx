@@ -1,16 +1,14 @@
 import { Suspense, lazy } from 'react'
 import { profile } from '../i18n.js'
-import PhotoReveal from './PhotoReveal.jsx'
+import Badge from './Badge.jsx'
 import Reveal from './Reveal.jsx'
 import Arrow from './Arrow.jsx'
 
 const HeroScene = lazy(() => import('./HeroScene.jsx'))
-const PhotoRevealLazy = lazy(() => import('./PhotoReveal.jsx'))
 
 export default function Hero({ t }) {
   const cvHref = `${import.meta.env.BASE_URL}${profile.cv}`
-  const photoSrc = `${import.meta.env.BASE_URL}portrait.jpg`
-  const robotSrc = `${import.meta.env.BASE_URL}robot.jpg`
+  const cutoutSrc = `${import.meta.env.BASE_URL}portrait-cut.webp`
 
   return (
     <section id="top" className="relative isolate overflow-hidden pt-20 sm:pt-28 lg:pt-36">
@@ -24,22 +22,9 @@ export default function Hero({ t }) {
       </div>
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-5 pb-12 sm:gap-12 sm:pb-20 lg:grid-cols-[296px_minmax(0,1fr)] lg:gap-16 lg:pb-24">
-        <Reveal className="order-1 w-full max-w-[210px] sm:max-w-[240px] lg:max-w-[296px]">
-          <div className="relative">
-            <div className="portrait-frame relative aspect-[4/5] w-full overflow-hidden rounded-[22px] border border-line">
-              <Suspense fallback={<div className="h-full w-full bg-surface" />}>
-                <PhotoRevealLazy photoSrc={photoSrc} robotSrc={robotSrc} alt={t.hero.portraitAlt} />
-              </Suspense>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-              <div className="pointer-events-none absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/[0.06]" />
-            </div>
-            <div className="pointer-events-none absolute -left-2 -top-2 h-6 w-6 border-l border-t border-copper/50" />
-            <div className="pointer-events-none absolute -bottom-2 -right-2 h-6 w-6 border-b border-r border-copper/50" />
-            <p className="mt-6 hidden font-mono text-[9px] uppercase tracking-[0.18em] text-muted-2 lg:block">
-              {t.hero.revealHint}
-            </p>
-          </div>
-        </Reveal>
+        <div className="order-1 mx-auto -mt-20 w-full max-w-[210px] sm:-mt-28 sm:max-w-[240px] lg:-mt-36 lg:mx-0 lg:max-w-[296px]">
+          <Badge cutoutSrc={cutoutSrc} alt={t.hero.portraitAlt} />
+        </div>
 
         <div className="order-2 max-w-[46rem]">
           <Reveal as="p" delay={40} className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.26em] text-copper/90 sm:text-[11px]">
