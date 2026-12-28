@@ -228,3 +228,6 @@
 .stagger > * {
   transition-delay: calc(var(--stagger-index, 0) * 70ms);
 }
+
+/* This design is its own; a phone in dark mode must not re-colour it. */
+:root { color-scheme: only light; }
